@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分商城 - EXTREME THUNDER</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; background: #f8fafc; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Header */
+        header { background: #1e293b; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #fff; }
+        .logo span { color: #fbbf24; }
+        nav ul { display: flex; gap: 2rem; }
+        nav a { color: #94a3b8; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #fbbf24; }
+        .user-points { background: #fbbf24; color: #1e293b; padding: 0.5rem 1rem; border-radius: 50px; font-weight: bold; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 8rem 5% 4rem; text-align: center; color: #fff; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { color: #94a3b8; margin-bottom: 2rem; }
+        .points-display { background: rgba(251,191,36,0.2); border: 2px solid #fbbf24; padding: 1.5rem 3rem; border-radius: 15px; display: inline-block; }
+        .points-display span { font-size: 3rem; font-weight: bold; color: #fbbf24; }
+        
+        /* Filter */
+        .filter { padding: 2rem 5%; background: #fff; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid #e2e8f0; }
+        .filter-btn { background: #f1f5f9; border: none; padding: 0.8rem 1.5rem; border-radius: 50px; cursor: pointer; transition: all 0.3s; font-weight: 500; }
+        .filter-btn:hover, .filter-btn.active { background: #1e293b; color: #fff; }
+        
+        /* Products */
+        .products { padding: 3rem 5%; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .product-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-img { height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 4rem; }
+        .product-info { padding: 1.5rem; }
+        .product-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .product-desc { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { color: #fbbf24; font-weight: bold; font-size: 1.3rem; }
+        .buy-btn { background: #1e293b; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; transition: background 0.3s; }
+        .buy-btn:hover { background: #334155; }
+        
+        /* Rules */
+        .rules { background: #fff; padding: 3rem 5%; margin-top: 2rem; }
+        .rules h2 { text-align: center; margin-bottom: 2rem; }
+        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .rule-card { background: #f8fafc; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #fbbf24; }
+        .rule-card h3 { margin-bottom: 0.5rem; color: #1e293b; }
+        
+        /* Footer */
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 2rem; }
+        
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">EXTREME <span>THUNDER</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="#shop">积分商城</a></li>
+                <li><a href="index.html#services">服务</a></li>
+                <li><a href="index.html#contact">联系</a></li>
+            </ul>
+        </nav>
+        <div class="user-points">🪙 2,580 积分</div>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <h1>🎁 积分商城</h1>
+        <p>用积分兑换你的极限装备与专属权益</p>
+        <div class="points-display">
+            当前积分：<span>2,580</span>
+        </div>
+    </section>
+    
+    <!-- Filter -->
+    <div class="filter">
+        <button class="filter-btn active">全部</button>
+        <button class="filter-btn">🎽 运动装备</button>
+        <button class="filter-btn">🎫 赛事门票</button>
+        <button class="filter-btn">🎓 研学课程</button>
+        <button class="filter-btn">🏆 限量周边</button>
+    </div>
+    
+    <!-- Products -->
+    <section class="products">
+        <div class="product-card">
+            <div class="product-img">🎽</div>
+            <div class="product-info">
+                <div class="product-name">品牌运动T恤</div>
+                <div class="product-desc">EXTREME THUNDER 官方限量款，透气速干面料</div>
+                <div class="product-footer">
+                    <div class="price">🪙 500</div>
+                    <button class="buy-btn">兑换</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img">🎫</div>
+            <div class="product-info">
+                <div class="product-name">赛事VIP门票</div>
+                <div class="product-desc">2026年度任意站赛事VIP席位，含专属礼包</div>
+                <div class="product-footer">
+                    <div class="price">🪙 3,000</div>
+                    <button class="buy-btn">兑换</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img">🎓</div>
+            <div class="product-info">
+                <div class="product-name">单日研学体验</div>
+                <div class="product-desc">专业教练指导，极限运动入门体验课程</div>
+                <div class="product-footer">
+                    <div class="price">🪙 800</div>
+                    <button class="buy-btn">兑换</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img">🧢</div>
+            <div class="product-info">
+                <div class="product-name">品牌棒球帽</div>
+                <div class="product-desc">经典黑色款，绣标logo，防晒透气</div>
+                <div class="product-footer">
+                    <div class="price">🪙 300</div>
+                    <button class="buy-btn">兑换</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img">🏆</div>
+            <div class="product-info">
+                <div class="product-name">限量奖杯模型</div>
+                <div class="product-desc">冠军奖杯精致复刻版，仅供收藏</div>
+                <div class="product-footer">
+                    <div class="price">🪙 1,500</div>
+                    <button class="buy-btn">兑换</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img">🎒</div>
+            <div class="product-info">
+                <div class="product-name">运动背包</div>
+                <div class="product-desc">大容量多功能，防水材质，适合户外</div>
+                <div class="product-footer">
+                    <div class="price">🪙 1,200</div>
+                    <button class="buy-btn">兑换</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rules -->
+    <section class="rules">
+        <h2>📋 积分规则</h2>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <h3>💰 获得积分</h3>
+                <p>消费满100元得10积分；赛事参赛得100积分；推荐好友得200积分</p>
+            </div>
+            <div class="rule-card">
+                <h3>🎯 使用积分</h3>
+                <p>100积分=1元；可全额兑换或抵扣；部分商品需全额积分兑换</p>
+            </div>
+            <div class="rule-card">
+                <h3>⏰ 有效期</h3>
+                <p>积分有效期为一年，过期自动清零；请及时使用</p>
+            </div>
+            <div class="rule-card">
+                <h3>📦 兑换须知</h3>
+                <p>实物奖品包邮配送；虚拟奖品自动发放；兑换后不可退款</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EXTREME THUNDER 版权所有</p>
+    </footer>
+</body>
+</html>
